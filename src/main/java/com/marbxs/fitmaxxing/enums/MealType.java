@@ -1,4 +1,9 @@
 package com.marbxs.fitmaxxing.enums;
 
-public class MealType {
+
+public enum MealType {
+    BREAKFAST,
+    LUNCH,
+    DINNER,
+    SNACK
 }

@@ -1,4 +1,11 @@
 package com.marbxs.fitmaxxing.enums;
 
-public class FoodCategory {
+
+public enum FoodCategory {
+    BREAKFAST,
+    LUNCH,
+    DINNER,
+    SNACK,
+    DRINK,
+    OTHER
 }
