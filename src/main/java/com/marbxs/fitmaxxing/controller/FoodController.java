@@ -1,4 +1,69 @@
 package com.marbxs.fitmaxxing.controller;
 
+import com.marbxs.fitmaxxing.dto.FoodRequest;
+import com.marbxs.fitmaxxing.dto.FoodResponse;
+import com.marbxs.fitmaxxing.enums.FoodCategory;
+import com.marbxs.fitmaxxing.service.FoodService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/foods")
+@RequiredArgsConstructor
 public class FoodController {
+
+    private final FoodService foodService;
+
+    @PostMapping
+    public FoodResponse create(
+            @RequestParam Long userId,
+            @Valid @RequestBody FoodRequest request
+    ) {
+        return foodService.create(userId, request);
+    }
+
+    @GetMapping
+    public List<FoodResponse> findAllByUser(
+            @RequestParam Long userId,
+            @RequestParam(required = false) FoodCategory category,
+            @RequestParam(required = false) String search
+    ) {
+        if (category != null) {
+            return foodService.findByCategory(userId, category);
+        }
+
+        if (search != null && !search.isBlank()) {
+            return foodService.searchByName(userId, search);
+        }
+
+        return foodService.findAllByUser(userId);
+    }
+
+    @GetMapping("/{id}")
+    public FoodResponse findById(
+            @PathVariable Long id,
+            @RequestParam Long userId
+    ) {
+        return foodService.findById(userId, id);
+    }
+
+    @PutMapping("/{id}")
+    public FoodResponse update(
+            @PathVariable Long id,
+            @RequestParam Long userId,
+            @Valid @RequestBody FoodRequest request
+    ) {
+        return foodService.update(userId, id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(
+            @PathVariable Long id,
+            @RequestParam Long userId
+    ) {
+        foodService.delete(userId, id);
+    }
 }
