@@ -2,10 +2,12 @@ package com.marbxs.fitmaxxing.controller;
 
 import com.marbxs.fitmaxxing.dto.FoodRequest;
 import com.marbxs.fitmaxxing.dto.FoodResponse;
+import com.marbxs.fitmaxxing.entity.User;
 import com.marbxs.fitmaxxing.enums.FoodCategory;
 import com.marbxs.fitmaxxing.service.FoodService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,51 +21,51 @@ public class FoodController {
 
     @PostMapping
     public FoodResponse create(
-            @RequestParam Long userId,
+            @AuthenticationPrincipal User user,
             @Valid @RequestBody FoodRequest request
     ) {
-        return foodService.create(userId, request);
+        return foodService.create(user.getId(), request);
     }
 
     @GetMapping
     public List<FoodResponse> findAllByUser(
-            @RequestParam Long userId,
+            @AuthenticationPrincipal User user,
             @RequestParam(required = false) FoodCategory category,
             @RequestParam(required = false) String search
     ) {
         if (category != null) {
-            return foodService.findByCategory(userId, category);
+            return foodService.findByCategory(user.getId(), category);
         }
 
         if (search != null && !search.isBlank()) {
-            return foodService.searchByName(userId, search);
+            return foodService.searchByName(user.getId(), search);
         }
 
-        return foodService.findAllByUser(userId);
+        return foodService.findAllByUser(user.getId());
     }
 
     @GetMapping("/{id}")
     public FoodResponse findById(
             @PathVariable Long id,
-            @RequestParam Long userId
+            @AuthenticationPrincipal User user
     ) {
-        return foodService.findById(userId, id);
+        return foodService.findById(user.getId(), id);
     }
 
     @PutMapping("/{id}")
     public FoodResponse update(
             @PathVariable Long id,
-            @RequestParam Long userId,
+            @AuthenticationPrincipal User user,
             @Valid @RequestBody FoodRequest request
     ) {
-        return foodService.update(userId, id, request);
+        return foodService.update(user.getId(), id, request);
     }
 
     @DeleteMapping("/{id}")
     public void delete(
             @PathVariable Long id,
-            @RequestParam Long userId
+            @AuthenticationPrincipal User user
     ) {
-        foodService.delete(userId, id);
+        foodService.delete(user.getId(), id);
     }
 }

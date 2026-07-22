@@ -1,8 +1,10 @@
 package com.marbxs.fitmaxxing.controller;
 
 import com.marbxs.fitmaxxing.dto.DashboardResponse;
+import com.marbxs.fitmaxxing.entity.User;
 import com.marbxs.fitmaxxing.service.DashboardService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -16,11 +18,11 @@ public class DashboardController {
 
     @GetMapping
     public DashboardResponse getDashboard(
-            @RequestParam Long userId,
+            @AuthenticationPrincipal User user,
             @RequestParam(required = false) LocalDate date
     ) {
         LocalDate selectedDate = date != null ? date : LocalDate.now();
 
-        return dashboardService.getDashboard(userId, selectedDate);
+        return dashboardService.getDashboard(user.getId(), selectedDate);
     }
 }
